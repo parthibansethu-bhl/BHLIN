@@ -64,6 +64,15 @@
       "5+ Guests (Family / Group)"
     ]
   },
+  "mapSection": {
+    "eyebrow": "Find Us in Sirumalai Hills",
+    "title": "Blue Hill Lotus Holistic Wellness Village Location",
+    "description": "Situated along Pudur Main Road in the peaceful Eastern Ghats of Sirumalai, Dindigul, Tamil Nadu at approximately 3,300 feet above sea level.",
+    "coordinates": "10.2335° N, 77.9882° E · Sirumalai Hills, Tamil Nadu",
+    "embedUrl": "https://maps.google.com/maps?q=Blue+Hill+Lotus+Holistic+Wellness+Village,+10.2335062,77.988202&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "iframeTitle": "Google Maps location of Blue Hill Lotus Holistic Wellness Village in Sirumalai Hills, Dindigul, Tamil Nadu",
+    "ctaLabel": "Open in Google Maps"
+  },
   "travelTable": {
     "tableTitle": "Reaching Sirumalai Hills, Dindigul, Tamil Nadu",
     "headers": ["Transit Hub", "Approximate Distance", "Approximate Drive Time", "Notes"],

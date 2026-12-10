@@ -90,7 +90,45 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="py-5 bg-white">
+  <!-- Embedded Google Maps Section (Below Enquiry Section) -->
+  <section id="location-map" class="py-5 bg-white border-bottom border-stone">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-aos="fade-up">
+        <div class="max-w-780">
+          <span class="section-eyebrow">{contactData.mapSection.eyebrow}</span>
+          <h2 class="display-6 text-primary mb-2">{contactData.mapSection.title}</h2>
+          <p class="text-muted-ink mb-0">{contactData.mapSection.description}</p>
+        </div>
+        <a
+          href={siteData.contact.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary fw-semibold text-nowrap align-self-lg-end"
+        >
+          {contactData.mapSection.ctaLabel} &rarr;
+        </a>
+      </div>
+
+      <div class="card card-wellness p-2 p-md-3 shadow-sm" data-aos="fade-up">
+        <div class="map-embed-wrap">
+          <iframe
+            src={contactData.mapSection.embedUrl}
+            title={contactData.mapSection.iframeTitle}
+            class="map-embed-iframe"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="px-2 pt-3 pb-1 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 small">
+          <span class="text-dark fw-medium">{siteData.contact.address}</span>
+          <span class="text-botanical fw-semibold">{contactData.mapSection.coordinates}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-ivory">
     <div class="container">
       <EditableTable
         tableTitle={contactData.travelTable.tableTitle}

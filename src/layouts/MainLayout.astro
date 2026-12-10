@@ -434,6 +434,31 @@ const structuredGraph = {
       </div>
     </footer>
 
+    <!-- Floating Scroll-to-Top Arrow-Up Button -->
+    <button
+      type="button"
+      id="scrollTopBtn"
+      class="scroll-top-btn"
+      aria-label="Scroll back to top"
+      title="Back to Top"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
+
     <!-- Mobile Sticky Concierge Bar -->
     <div class="d-lg-none mobile-concierge-bar py-2 px-3 shadow">
       <div class="container-fluid px-0">
@@ -462,7 +487,7 @@ const structuredGraph = {
       </div>
     </div>
 
-    <!-- Bootstrap 5, AOS, and Lenis Smooth Scroll -->
+    <!-- Bootstrap 5, AOS, Lenis Smooth Scroll & Scroll-to-Top -->
     <script>
       import "bootstrap/dist/js/bootstrap.bundle.min.js";
       import AOS from "aos";
@@ -476,18 +501,42 @@ const structuredGraph = {
       });
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let lenisInstance: Lenis | null = null;
+
       if (!prefersReducedMotion) {
-        const lenis = new Lenis({
+        lenisInstance = new Lenis({
           duration: 1.05,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
 
         function raf(time: number) {
-          lenis.raf(time);
+          lenisInstance?.raf(time);
           requestAnimationFrame(raf);
         }
 
         requestAnimationFrame(raf);
+      }
+
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      if (scrollTopBtn) {
+        const toggleScrollTopBtn = () => {
+          if (window.scrollY > 280) {
+            scrollTopBtn.classList.add("is-visible");
+          } else {
+            scrollTopBtn.classList.remove("is-visible");
+          }
+        };
+
+        window.addEventListener("scroll", toggleScrollTopBtn, { passive: true });
+        toggleScrollTopBtn();
+
+        scrollTopBtn.addEventListener("click", () => {
+          if (lenisInstance) {
+            lenisInstance.scrollTo(0, { duration: 0.9 });
+          } else {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+          }
+        });
       }
     </script>
   </body>
