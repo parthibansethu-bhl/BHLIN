@@ -1,0 +1,167 @@
+{
+  "siteName": "Blue Hill Lotus Holistic Wellness Village",
+  "shortName": "Blue Hill Lotus",
+  "tagline": "Where Nature Heals, You Renew.",
+  "domain": "https://www.bluehilllotus.in",
+  "sisterDomain": "https://www.bluehilllotus.com",
+  "location": "Sirumalai Hills, Dindigul, Tamil Nadu, India",
+  "elevation": "Approximately 3,300 feet above sea level",
+  "landArea": "Approximately 45 acres of natural landscape",
+  "mountainRange": "Eastern Ghats",
+  "defaultMeta": {
+    "title": "Blue Hill Lotus Holistic Wellness Village | Ayurveda, Siddha & Yoga in Sirumalai",
+    "description": "Dedicated holistic wellness destination at 3,300 feet in Sirumalai Hills, Tamil Nadu. Experience authentic Ayurveda, Tamil Siddha heritage, Yoga, Meditation, Naturopathy, Panchakarma, and Saatvik nutrition."
+  },
+  "contact": {
+    "primaryPhoneDisplay": "+91 81899 55311",
+    "primaryPhoneHref": "tel:+918189955311",
+    "primaryPhoneLabel": "Primary Reservations",
+    "conciergePhoneDisplay": "+91 82488 07089",
+    "conciergePhoneHref": "tel:+918248807089",
+    "conciergePhoneLabel": "Guest Concierge",
+    "supportPhoneDisplay": "+91 84891 33342",
+    "supportPhoneHref": "tel:+918489133342",
+    "supportPhoneLabel": "Sanctuary Support",
+    "email": "reservations@bluehilllotus.com",
+    "emailHref": "mailto:reservations@bluehilllotus.com",
+    "whatsappNumber": "918189955311",
+    "whatsappUrl": "https://wa.me/918189955311?text=Namaste%20Blue%20Hill%20Lotus%2C%20I%20would%20like%20to%20enquire%20about%20a%20holistic%20wellness%20programme.",
+    "address": "Blue Hill Lotus Holistic Wellness Village, Pudur Main Road, Sirumalai Hills, Dindigul, Tamil Nadu, India",
+    "mapsUrl": "https://maps.app.goo.gl/uLF1KbjpcTcNFPRs8"
+  },
+  "topBar": {
+    "leftText": "Sirumalai Hills, Dindigul, Tamil Nadu · Approx. 3,300 ft · 45-Acre Wellness Sanctuary",
+    "rightLabel": "Wellness Desk:"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Discover Sirumalai",
+      "href": "/discover-sirumalai",
+      "children": [
+        { "label": "Sirumalai Hills Overview", "href": "/discover-sirumalai" },
+        { "label": "Botanical Heritage & Medicinal Flora", "href": "/sirumalai-botanical-heritage" },
+        { "label": "Nature Trails & Streams", "href": "/sirumalai-nature-trails" },
+        { "label": "Climate, Seasons & Travel Guide", "href": "/sirumalai-climate-travel" }
+      ]
+    },
+    {
+      "label": "Ayurveda & Wellness",
+      "href": "/ayurveda-wellness",
+      "children": [
+        { "label": "Ayurveda Overview & Therapies", "href": "/ayurveda-wellness" },
+        { "label": "Ayurvedic Consultation & Nadi Pariksha", "href": "/ayurvedic-consultation" },
+        { "label": "Abhyanga", "href": "/abhyanga" },
+        { "label": "Shirodhara", "href": "/shirodhara" },
+        { "label": "Swedana", "href": "/swedana" },
+        { "label": "Elakizhi", "href": "/elakizhi" },
+        { "label": "Njavarakizhi", "href": "/njavarakizhi" },
+        { "label": "Kati Vasti", "href": "/kati-vasti" },
+        { "label": "Nasya", "href": "/nasya" }
+      ]
+    },
+    {
+      "label": "Siddha",
+      "href": "/siddha",
+      "children": [
+        { "label": "Tamil Siddha Medical Heritage", "href": "/siddha" },
+        { "label": "Heritage of the 18 Siddhars", "href": "/eighteen-siddhars-heritage" },
+        { "label": "Vali, Azhal & Iyyam Balance", "href": "/vali-azhal-iyyam" },
+        { "label": "Varmam Therapy", "href": "/varmam-therapy" },
+        { "label": "Kayakalpa Traditions", "href": "/kayakalpa-traditions" },
+        { "label": "Sirumalai Medicinal Herb Heritage", "href": "/siddha-botanical-heritage" }
+      ]
+    },
+    {
+      "label": "Yoga & Meditation",
+      "href": "/yoga-meditation",
+      "children": [
+        { "label": "Yoga, Pranayama & Meditation", "href": "/yoga-meditation" },
+        { "label": "Hatha, Gentle & Restorative Yoga", "href": "/hatha-restorative-yoga" },
+        { "label": "Pranayama & Yoga Nidra", "href": "/pranayama-yoga-nidra" },
+        { "label": "Meditation & Silent Contemplation", "href": "/meditation-mindfulness" },
+        { "label": "Sarva Yoga Philosophy (Five Paths)", "href": "/sarva-yoga-philosophy" },
+        { "label": "Sai Dhyana Mandir & Dhyana Mandapam", "href": "/sai-dhyana-mandir" }
+      ]
+    },
+    {
+      "label": "Naturopathy",
+      "href": "/naturopathy",
+      "children": [
+        { "label": "Naturopathy & Natural Healing", "href": "/naturopathy" },
+        { "label": "Hydrotherapy & Herbal Steam", "href": "/hydrotherapy-herbal-steam" },
+        { "label": "Mud Therapy & Sun Therapy", "href": "/mud-sun-therapy" },
+        { "label": "Natural Lifestyle & Preventive Routines", "href": "/natural-lifestyle-routines" }
+      ]
+    },
+    {
+      "label": "Panchakarma",
+      "href": "/panchakarma",
+      "children": [
+        { "label": "Panchakarma Detoxification", "href": "/panchakarma" },
+        { "label": "Purva Karma (Preparatory Phase)", "href": "/purva-karma" },
+        { "label": "Pradhana Karma (Five Procedures)", "href": "/pradhana-karma" },
+        { "label": "Paschat Karma (Post-Treatment Care)", "href": "/paschat-karma" }
+      ]
+    },
+    {
+      "label": "Wellness Packages",
+      "href": "/wellness-packages",
+      "children": [
+        { "label": "All Wellness Packages", "href": "/wellness-packages" },
+        { "label": "Classic Ayurveda Package", "href": "/classic-ayurveda-package" },
+        { "label": "Premium Ayurveda Wellness Package", "href": "/premium-ayurveda-package" },
+        { "label": "Panchakarma Healing Programme", "href": "/panchakarma-healing-programme" },
+        { "label": "Rejuvenation & Destress Programme", "href": "/rejuvenation-destress-programme" },
+        { "label": "Healthy Joints Wellness Programme", "href": "/healthy-joints-programme" },
+        { "label": "Yoga & Meditation Retreat", "href": "/yoga-meditation-retreat" },
+        { "label": "Detox & Rehabilitation Programme", "href": "/detox-rehabilitation-programme" },
+        { "label": "Marma & Specific Ailments Programme", "href": "/marma-specific-ailments-programme" }
+      ]
+    },
+    {
+      "label": "Our Philosophy",
+      "href": "/our-philosophy",
+      "children": [
+        { "label": "Holistic Wellness Philosophy", "href": "/our-philosophy" },
+        { "label": "Saatvik Food & Mindful Nutrition", "href": "/saatvik-food-nutrition" },
+        { "label": "Our Wellness Environment", "href": "/wellness-environment" },
+        { "label": "Frequently Asked Questions", "href": "/wellness-faq" }
+      ]
+    },
+    {
+      "label": "Contact / Enquire Now",
+      "href": "/contact",
+      "isCta": true
+    }
+  ],
+  "footer": {
+    "description": "Blue Hill Lotus Holistic Wellness Village is a peaceful 45-acre wellness destination at approximately 3,300 feet in Sirumalai Hills, Dindigul, Tamil Nadu, dedicated to Ayurveda, Tamil Siddha medical heritage, Yoga, Meditation, Naturopathy, Panchakarma, and Saatvik living.",
+    "columns": [
+      {
+        "title": "Wellness Disciplines",
+        "links": [
+          { "label": "Ayurveda & Traditional Therapies", "href": "/ayurveda-wellness" },
+          { "label": "Tamil Siddha Medical Heritage", "href": "/siddha" },
+          { "label": "Yoga, Pranayama & Meditation", "href": "/yoga-meditation" },
+          { "label": "Naturopathy & Natural Healing", "href": "/naturopathy" },
+          { "label": "Panchakarma Detoxification", "href": "/panchakarma" }
+        ]
+      },
+      {
+        "title": "Programmes & Sanctuary",
+        "links": [
+          { "label": "Complete Wellness Packages", "href": "/wellness-packages" },
+          { "label": "Discover Sirumalai Hills", "href": "/discover-sirumalai" },
+          { "label": "Saatvik Nutrition (Farm Fresh to Eat)", "href": "/saatvik-food-nutrition" },
+          { "label": "Sai Dhyana Mandir & Dhyana Mandapam", "href": "/sai-dhyana-mandir" },
+          { "label": "Our Philosophy & Wellness FAQs", "href": "/wellness-faq" }
+        ]
+      }
+    ],
+    "sisterNote": "For accommodation bookings, hospitality facilities, and general stays, visit our hospitality portal at bluehilllotus.com."
+  }
+}

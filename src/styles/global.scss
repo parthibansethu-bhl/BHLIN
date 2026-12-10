@@ -1,0 +1,589 @@
+// =============================================================================
+// Blue Hill Lotus Holistic Wellness Village (.in)
+// Design System: Palette A (Forest & Ivory) + Muted Antique Gold Accent
+// Strict Bootstrap 5 SCSS Architecture (No Tailwind, No Inline Styles)
+// =============================================================================
+
+// 1. Core Brand Tokens (Defined BEFORE Bootstrap import)
+$primary: #183d32; // Deep Forest Green
+$secondary: #315c49; // Rich Botanical Green
+$success: #315c49; // Botanical Green
+$info: #537264; // Muted Eucalyptus
+$warning: #b69a68; // Muted Antique Gold
+$dark: #292d2a; // Charcoal Ink
+$light: #f7f4ec; // Warm Ivory
+
+$body-bg: #f7f4ec; // Warm Ivory primary canvas
+$body-color: #292d2a; // Charcoal body text
+$headings-color: #183d32; // Deep Forest Green headings
+
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+$headings-font-family: $font-family-serif;
+$headings-font-weight: 600;
+$headings-line-height: 1.18;
+
+$border-color: #e2dcd0;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.875rem;
+$card-border-radius: 0.875rem;
+$card-border-color: #e2dcd0;
+
+$btn-border-radius: 0.375rem;
+$btn-padding-y: 0.65rem;
+$btn-padding-x: 1.4rem;
+$btn-font-weight: 600;
+
+$navbar-padding-y: 0.75rem;
+$dropdown-border-color: #e2dcd0;
+$dropdown-bg: #ffffff;
+$dropdown-link-color: #292d2a;
+$dropdown-link-hover-bg: #f7f4ec;
+$dropdown-link-hover-color: #183d32;
+$dropdown-link-active-bg: #183d32;
+$dropdown-link-active-color: #f7f4ec;
+
+$accordion-bg: #ffffff;
+$accordion-border-color: #e2dcd0;
+$accordion-button-color: #292d2a;
+$accordion-button-active-bg: #f1ece0;
+$accordion-button-active-color: #183d32;
+
+// 2. Import Bootstrap 5 SCSS
+@import "bootstrap/scss/bootstrap";
+
+// 3. Lenis Smooth Scroll Styles
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+// 4. Base Typography, Accessibility & Rhythm
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.68;
+}
+
+section {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: $font-family-serif;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  line-height: 1.65;
+  color: #3f4641;
+}
+
+.text-muted-ink {
+  color: #4e5650;
+}
+
+.fs-7 {
+  font-size: 0.84rem;
+}
+
+.fs-8 {
+  font-size: 0.78rem;
+}
+
+.max-w-680 {
+  max-width: 680px;
+}
+
+.max-w-780 {
+  max-width: 780px;
+}
+
+// Skip to content & keyboard focus visibility
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background-color: #183d32;
+  color: #f7f4ec;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:focus {
+    top: 0.75rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #b69a68;
+  outline-offset: 2px;
+}
+
+// Ultra-wide & 4K Container Cap
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px;
+  }
+}
+
+// 5. Balanced Surface & Palette Utilities
+.bg-ivory {
+  background-color: #f7f4ec;
+}
+
+.bg-linen {
+  background-color: #f0ebe0;
+}
+
+.bg-sage-wash {
+  background-color: #edf1eb;
+}
+
+.bg-forest {
+  background-color: #183d32;
+  color: #f7f4ec;
+}
+
+.bg-forest-panel {
+  background-color: rgba(247, 244, 236, 0.06);
+  border: 1px solid rgba(165, 183, 160, 0.28);
+}
+
+.text-gold {
+  color: #9b7d48;
+}
+
+.text-gold-light {
+  color: #d4bc8e;
+}
+
+.text-botanical {
+  color: #315c49;
+}
+
+.border-stone {
+  border-color: #e2dcd0 !important;
+}
+
+.border-sage {
+  border-color: #c9d4c5 !important;
+}
+
+// Touch-friendly accessible buttons (44px+ target height on interactive controls)
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.btn-sm {
+  min-height: 38px;
+}
+
+.btn-primary {
+  background-color: #183d32;
+  border-color: #183d32;
+  color: #f7f4ec;
+
+  &:hover,
+  &:focus {
+    background-color: #315c49;
+    border-color: #315c49;
+    color: #ffffff;
+  }
+}
+
+.btn-outline-primary {
+  border-color: #315c49;
+  color: #183d32;
+
+  &:hover,
+  &:focus {
+    background-color: #183d32;
+    border-color: #183d32;
+    color: #f7f4ec;
+  }
+}
+
+.btn-gold {
+  background-color: #b69a68;
+  border-color: #b69a68;
+  color: #ffffff;
+  font-weight: 600;
+
+  &:hover,
+  &:focus {
+    background-color: #9b7f4e;
+    border-color: #9b7f4e;
+    color: #ffffff;
+  }
+}
+
+.btn-outline-ivory {
+  border-color: rgba(247, 244, 236, 0.72);
+  color: #f7f4ec;
+
+  &:hover,
+  &:focus {
+    background-color: #f7f4ec;
+    border-color: #f7f4ec;
+    color: #183d32;
+  }
+}
+
+// 6. Editorial Eyebrows & Dividers
+.section-eyebrow {
+  display: inline-block;
+  font-family: $font-family-sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #8f7240;
+  margin-bottom: 0.55rem;
+}
+
+.section-eyebrow-light {
+  color: #d4bc8e;
+}
+
+.editorial-rule {
+  width: 3.25rem;
+  height: 2px;
+  background-color: #b69a68;
+}
+
+// 7. Header & Navigation
+.top-sanctuary-bar {
+  background-color: #183d32;
+  color: #e6e0d4;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(182, 154, 104, 0.22);
+
+  a {
+    color: #f7f4ec;
+    text-decoration: none;
+
+    &:hover {
+      color: #d4bc8e;
+    }
+  }
+}
+
+.header-wellness {
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2dcd0;
+}
+
+.navbar-wellness {
+  background-color: transparent;
+
+  .navbar-brand-logo {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+  }
+
+  .brand-title {
+    font-family: $font-family-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #183d32;
+    line-height: 1.05;
+  }
+
+  .brand-subtitle {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #315c49;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    color: #292d2a;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.45rem 0.48rem;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus,
+    &.active {
+      color: #183d32;
+      font-weight: 600;
+    }
+
+    &.active {
+      box-shadow: inset 0 -2px 0 #b69a68;
+    }
+  }
+
+  .dropdown-menu {
+    border-radius: 0.625rem;
+    border: 1px solid #e2dcd0;
+    padding: 0.5rem;
+    min-width: 17rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(24, 61, 50, 0.11);
+  }
+
+  .dropdown-item {
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (min-width: 992px) {
+  .header-nav-row {
+    border-top: 1px solid #ede8dc;
+  }
+
+  .navbar-wellness .nav-link {
+    font-size: 0.76rem;
+    padding: 0.42rem 0.34rem;
+  }
+
+  .navbar-wellness .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-wellness .nav-link {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.52rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .navbar-wellness .nav-link {
+    font-size: 0.86rem;
+    padding: 0.45rem 0.68rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-wellness {
+    .navbar-collapse {
+      max-height: 78vh;
+      overflow-y: auto;
+      padding-bottom: 1rem;
+      border-top: 1px solid #ede8dc;
+    }
+
+    .nav-link.active {
+      box-shadow: none;
+      border-left: 3px solid #b69a68;
+      padding-left: 0.75rem;
+    }
+
+    .dropdown-menu {
+      box-shadow: none;
+      border: 0;
+      border-left: 2px solid #e2dcd0;
+      border-radius: 0;
+      background-color: #f7f4ec;
+      margin-left: 0.5rem;
+      padding: 0.25rem 0 0.25rem 0.5rem;
+      max-height: none;
+    }
+  }
+}
+
+// 8. Hero & Media Proportions
+.hero-wellness {
+  position: relative;
+  min-height: clamp(540px, 76vh, 800px);
+  display: flex;
+  align-items: center;
+  background-color: #183d32;
+  overflow: hidden;
+}
+
+.hero-wellness-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-wellness-scrim {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(
+    95deg,
+    rgba(24, 61, 50, 0.9) 0%,
+    rgba(24, 61, 50, 0.72) 56%,
+    rgba(24, 61, 50, 0.42) 100%
+  );
+  min-height: clamp(540px, 76vh, 800px);
+  display: flex;
+  align-items: center;
+}
+
+.subpage-hero-media,
+.editorial-media-frame {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.875rem;
+  display: block;
+}
+
+.editorial-card-img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+// 9. Cards, Timeline & Panels
+.card-wellness {
+  background-color: #ffffff;
+  border: 1px solid #e2dcd0;
+  border-radius: 0.875rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(24, 61, 50, 0.08);
+    border-color: #b69a68;
+  }
+}
+
+.card-ivory {
+  background-color: #f7f4ec;
+  border: 1px solid #e2dcd0;
+  border-radius: 0.875rem;
+}
+
+.card-pillar-number {
+  font-family: $font-family-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #d4bc8e;
+  line-height: 1;
+}
+
+.phase-step-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: #183d32;
+  color: #f7f4ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-family-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.phase-step-badge-active {
+  background-color: #b69a68;
+  color: #ffffff;
+}
+
+// 10. Responsive Tables
+.table-wellness {
+  thead th {
+    background-color: #f0ebe0;
+    color: #183d32;
+    border-bottom: 2px solid #e2dcd0;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  tbody td {
+    border-color: #eee9dd;
+    vertical-align: middle;
+  }
+}
+
+// 11. Mobile Concierge Bar
+.mobile-concierge-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: #183d32;
+  border-top: 1px solid rgba(182, 154, 104, 0.35);
+}
+
+// 12. Footer
+.footer-wellness {
+  background-color: #183d32;
+  color: #e2dcd0;
+
+  a {
+    color: #e2dcd0;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #d4bc8e;
+    }
+  }
+}
+
+// 13. Reduced Motion Accessibility
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

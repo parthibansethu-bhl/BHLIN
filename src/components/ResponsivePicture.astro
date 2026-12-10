@@ -1,0 +1,47 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  sizes?: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  class: className = "",
+  sizes = "(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 1200px",
+  loading = "lazy",
+  fetchpriority = "auto",
+  width = 1200,
+  height = 750,
+} = Astro.props;
+
+// Map /images/<name>.(webp|jpg) to /images/opt/<name>-640 & -lg variants
+const cleanName = src.replace(/^\/images\//, "").replace(/\.(webp|jpg|jpeg|png)$/i, "");
+const isHero = cleanName.startsWith("hero-") || cleanName === "sirumalai-botanicals";
+const lgDescriptor = isHero ? "1600w" : "1200w";
+
+const avifSrcSet = `/images/opt/${cleanName}-640.avif 640w, /images/opt/${cleanName}-lg.avif ${lgDescriptor}`;
+const webpSrcSet = `/images/opt/${cleanName}-640.webp 640w, /images/opt/${cleanName}-lg.webp ${lgDescriptor}`;
+const fallbackSrc = `/images/opt/${cleanName}-lg.webp`;
+---
+
+<picture>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+  <img
+    src={fallbackSrc}
+    alt={alt}
+    class={className}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    width={width}
+    height={height}
+  />
+</picture>

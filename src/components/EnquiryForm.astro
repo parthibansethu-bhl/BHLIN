@@ -1,0 +1,203 @@
+---
+import contactData from "../data/contact.json";
+import siteData from "../data/site.json";
+
+interface Props {
+  defaultProgramme?: string;
+  formId?: string;
+}
+
+const { defaultProgramme = "", formId = "wellnessEnquiryForm" } = Astro.props;
+---
+
+<div class="card card-wellness p-4 p-lg-5 shadow-sm" data-aos="fade-up">
+  <div class="mb-4">
+    <h3 class="h3 font-serif text-primary mb-2">{contactData.form.title}</h3>
+    <p class="small text-muted-ink mb-0">{contactData.form.subtitle}</p>
+  </div>
+
+  <form
+    id={formId}
+    class="needs-validation wellness-enquiry-form"
+    data-whatsapp={siteData.contact.whatsappNumber}
+    data-email={siteData.contact.email}
+    novalidate
+  >
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for={`${formId}-name`} class="form-label small fw-semibold text-dark">
+          Full Name *
+        </label>
+        <input
+          type="text"
+          class="form-control border-stone"
+          id={`${formId}-name`}
+          name="name"
+          placeholder="Your full name"
+          required
+          minlength="2"
+        />
+        <div class="invalid-feedback">Please enter your full name.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for={`${formId}-phone`} class="form-label small fw-semibold text-dark">
+          Mobile / WhatsApp Number *
+        </label>
+        <input
+          type="tel"
+          class="form-control border-stone"
+          id={`${formId}-phone`}
+          name="phone"
+          placeholder="+91 XXXXX XXXXX"
+          required
+          pattern="[0-9+\-\s()]{8,20}"
+        />
+        <div class="invalid-feedback">Please enter a valid mobile number.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for={`${formId}-email`} class="form-label small fw-semibold text-dark">
+          Email Address *
+        </label>
+        <input
+          type="email"
+          class="form-control border-stone"
+          id={`${formId}-email`}
+          name="email"
+          placeholder="you@example.com"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for={`${formId}-programme`} class="form-label small fw-semibold text-dark">
+          Preferred Wellness Programme *
+        </label>
+        <select class="form-select border-stone" id={`${formId}-programme`} name="programme" required>
+          <option value="">Select a programme</option>
+          {contactData.form.programmes.map((prog) => (
+            <option value={prog} selected={prog === defaultProgramme}>
+              {prog}
+            </option>
+          ))}
+        </select>
+        <div class="invalid-feedback">Please choose a preferred wellness programme.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label for={`${formId}-duration`} class="form-label small fw-semibold text-dark">
+          Preferred Duration
+        </label>
+        <select class="form-select border-stone" id={`${formId}-duration`} name="duration">
+          {contactData.form.durations.map((dur) => (
+            <option value={dur}>{dur}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label for={`${formId}-guests`} class="form-label small fw-semibold text-dark">
+          Number of Guests
+        </label>
+        <select class="form-select border-stone" id={`${formId}-guests`} name="guests">
+          {contactData.form.guestOptions.map((opt) => (
+            <option value={opt}>{opt}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label for={`${formId}-arrival`} class="form-label small fw-semibold text-dark">
+          Expected Arrival Date
+        </label>
+        <input type="date" class="form-control border-stone" id={`${formId}-arrival`} name="arrivalDate" />
+      </div>
+
+      <div class="col-12">
+        <label for={`${formId}-message`} class="form-label small fw-semibold text-dark">
+          Wellness Enquiry / Consultation Notes *
+        </label>
+        <textarea
+          class="form-control border-stone"
+          id={`${formId}-message`}
+          name="message"
+          rows="3"
+          placeholder="Share your wellness goals, health considerations, dietary notes, or package pricing questions..."
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please enter a brief wellness enquiry or question.</div>
+      </div>
+
+      <div class="col-12 pt-2 d-flex flex-wrap gap-2">
+        <button type="submit" data-channel="whatsapp" class="btn btn-primary fw-semibold px-4">
+          Send Enquiry via WhatsApp
+        </button>
+        <button type="submit" data-channel="email" class="btn btn-outline-primary fw-semibold px-4">
+          Send Enquiry via Email
+        </button>
+      </div>
+
+      <div class="col-12">
+        <div class="alert alert-success d-none mt-2 mb-0 small" role="status" data-form-status></div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>(".wellness-enquiry-form").forEach((form) => {
+    let selectedChannel = "whatsapp";
+
+    form.querySelectorAll<HTMLButtonElement>("button[type='submit'][data-channel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedChannel = btn.dataset.channel || "whatsapp";
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add("was-validated");
+
+      if (!form.checkValidity()) {
+        return;
+      }
+
+      const data = new FormData(form);
+      const lines = [
+        "Namaste Blue Hill Lotus Holistic Wellness Village,",
+        `Name: ${data.get("name") || ""}`,
+        `Mobile: ${data.get("phone") || ""}`,
+        `Email: ${data.get("email") || ""}`,
+        `Preferred Programme: ${data.get("programme") || ""}`,
+        `Preferred Duration: ${data.get("duration") || "Not specified"}`,
+        `Number of Guests: ${data.get("guests") || "Not specified"}`,
+        `Expected Arrival Date: ${data.get("arrivalDate") || "Flexible"}`,
+        `Enquiry / Notes: ${data.get("message") || ""}`,
+      ];
+      const textBody = lines.join("\n");
+
+      const statusBox = form.querySelector<HTMLElement>("[data-form-status]");
+      if (selectedChannel === "email") {
+        const emailAddr = form.dataset.email || "reservations@bluehilllotus.com";
+        const subject = encodeURIComponent(`Wellness Enquiry: ${data.get("programme") || "Blue Hill Lotus"}`);
+        const body = encodeURIComponent(textBody);
+        window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${body}`;
+        if (statusBox) {
+          statusBox.textContent = "Opening your email client addressed to " + emailAddr + ".";
+          statusBox.classList.remove("d-none");
+        }
+      } else {
+        const waNumber = form.dataset.whatsapp || "918189955311";
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(textBody)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (statusBox) {
+          statusBox.textContent = "Opening WhatsApp with your pre-filled wellness consultation enquiry.";
+          statusBox.classList.remove("d-none");
+        }
+      }
+    });
+  });
+</script>

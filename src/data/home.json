@@ -1,0 +1,311 @@
+{
+  "pageTitle": "Blue Hill Lotus Holistic Wellness Village | Ayurveda, Siddha & Yoga in Sirumalai",
+  "metaDescription": "Discover Blue Hill Lotus Holistic Wellness Village at 3,300 feet in Sirumalai Hills, Tamil Nadu. Dedicated to Ayurveda, Tamil Siddha heritage, Yoga, Meditation, Naturopathy, Panchakarma, and Saatvik nutrition.",
+  "canonicalUrl": "https://www.bluehilllotus.in/",
+  "hero": {
+    "eyebrow": "Blue Hill Lotus Holistic Wellness Village · Sirumalai Hills",
+    "title": "Rediscover Your Natural Balance at Blue Hill Lotus",
+    "subtitle": "Experience the timeless wisdom of Ayurveda, Tamil Siddha, Yoga, Meditation and Naturopathy in the peaceful natural surroundings of Sirumalai Hills.",
+    "image": "/images/hero-sirumalai-peaks.webp",
+    "imageAlt": "Sweeping mountain greenery of Sirumalai Hills in the Eastern Ghats surrounding Blue Hill Lotus Holistic Wellness Village",
+    "primaryCta": { "label": "Explore Wellness", "href": "#wellness-pillars" },
+    "secondaryCta": { "label": "Discover Our Packages", "href": "/wellness-packages" },
+    "tertiaryCta": { "label": "Book a Consultation", "href": "/contact" },
+    "highlights": [
+      { "value": "~45 Acres", "label": "Natural Hilltop Landscape" },
+      { "value": "~3,300 Ft", "label": "Eastern Ghats Elevation" },
+      { "value": "100% Saatvik", "label": "Vegetarian Farm-Fresh Cuisine" },
+      { "value": "5 Traditions", "label": "Ayurveda, Siddha, Yoga, Naturopathy & Panchakarma" }
+    ]
+  },
+  "welcome": {
+    "eyebrow": "Welcome to Blue Hill Lotus",
+    "title": "A Dedicated Sanctuary for Mindful Living and Traditional Indian Wellness",
+    "lead": "Nestled in the tranquil Sirumalai Hills near Dindigul, Tamil Nadu, Blue Hill Lotus Holistic Wellness Village spans approximately 45 acres of greenery at roughly 3,300 feet above sea level.",
+    "paragraphs": [
+      "Created as a dedicated space for restorative routines rather than commercial entertainment, our village brings together classical Indian wellness knowledge, quiet natural surroundings, Saatvik nourishment, and attentive professional care.",
+      "Whether you visit for a structured Ayurvedic or Panchakarma programme, Tamil Siddha consultation, Yoga and Meditation at Sai Dhyana Mandir and Dhyana Mandapam, or quiet rest in nature, every stay begins with respectful individual attention."
+    ],
+    "image": "/images/hero-sanctuary.webp",
+    "imageAlt": "Aerial view of Blue Hill Lotus Holistic Wellness Village across forested hills in Sirumalai",
+    "cta": { "label": "Read Our Philosophy", "href": "/our-philosophy" }
+  },
+  "sirumalai": {
+    "eyebrow": "Discover the Natural Beauty of Sirumalai",
+    "title": "Mountain Greenery, Medicinal Flora, and Quiet Natural Rhythms",
+    "description": "Positioned in the Eastern Ghats mountain environment of Tamil Nadu, Sirumalai offers fresh mountain air, seasonal greenery, peaceful walking trails, and rich botanical heritage that naturally encourage slower breathing and unhurried daily routines.",
+    "image": "/images/sirumalai-botanicals.jpg",
+    "imageAlt": "Peaceful forest nature trail beside a clear hill stream and medicinal ferns in Sirumalai",
+    "features": [
+      { "title": "Eastern Ghats Sanctuary", "text": "Approximately 45 acres of natural landscape situated around 3,300 feet above sea level." },
+      { "title": "Botanical & Herbal Heritage", "text": "Known in Tamil tradition for diverse native trees, shrubs, and medicinal plants thriving in hill soil." },
+      { "title": "Nature Trails & Quietude", "text": "Shaded pathways, seasonal mountain streams, and calm viewpoints suited to mindful walking." }
+    ],
+    "cta": { "label": "Discover Sirumalai", "href": "/discover-sirumalai" }
+  },
+  "philosophy": {
+    "eyebrow": "Our Holistic Wellness Philosophy",
+    "quote": "Where Nature Heals, You Renew.",
+    "description": "True well-being arises when daily habits, nourishment, movement, mental stillness, and traditional care work together. At Blue Hill Lotus, we honour authentic Indian healing lineages without positioning ourselves as a commercial spa or luxury party destination.",
+    "pillars": [
+      { "number": "01", "title": "Authentic Traditional Roots", "text": "Grounded in classical Ayurveda, Tamil Siddha medical heritage, Naturopathy, and traditional Yogic paths." },
+      { "number": "02", "title": "Individualized Assessment", "text": "Wellness plans begin with personal consultation and practitioner evaluation rather than one-size-fits-all routines." },
+      { "number": "03", "title": "Nature-Integrated Living", "text": "Quiet mountain surroundings, unhurried schedules, and clean vegetarian Saatvik meals support restorative rest." }
+    ],
+    "cta": { "label": "Explore Our Philosophy", "href": "/our-philosophy" }
+  },
+  "disciplines": {
+    "eyebrow": "Core Wellness Pillars",
+    "title": "Traditional Healing Systems Integrated Under One Sanctuary",
+    "subtitle": "Each discipline is offered with respect for traditional methodology, qualified supervision, and transparent guidance.",
+    "cards": [
+      {
+        "badge": "Classical Science",
+        "title": "Ayurveda – Traditional Healing and Rejuvenation",
+        "text": "Individual Prakriti and Dosha consultation, Nadi Pariksha pulse assessment where provided, and classical therapies including Abhyanga, Shirodhara, Swedana, Elakizhi, Njavarakizhi, Kati Vasti, and Nasya under supervision.",
+        "image": "/images/ayurvedic-therapy-room.webp",
+        "imageAlt": "Traditional wooden Ayurvedic Droni treatment table and brass Shirodhara vessel at Blue Hill Lotus",
+        "href": "/ayurveda-wellness",
+        "ctaLabel": "Explore Ayurveda"
+      },
+      {
+        "badge": "Tamil Heritage",
+        "title": "Tamil Siddha – Ancient Healing Heritage",
+        "text": "Honouring the legacy of the 18 Siddhars, traditional balance of Vali, Azhal, and Iyyam, Sirumalai botanical knowledge, Siddha consultation, Kayakalpa traditions, and Varmam therapy where available.",
+        "image": "/images/siddha-herbs.jpg",
+        "imageAlt": "Traditional Tamil Siddha brass mortar, fresh medicinal herbs, and clay decoction vessel",
+        "href": "/siddha",
+        "ctaLabel": "Explore Siddha"
+      },
+      {
+        "badge": "Mind & Breath",
+        "title": "Yoga, Pranayama and Meditation",
+        "text": "Gentle Hatha and restorative yoga, Pranayama, Yoga Nidra, guided and silent meditation, and the five paths of Sarva Yoga, supported by serene spaces including Sai Dhyana Mandir and Dhyana Mandapam.",
+        "image": "/images/yoga-shala.jpg",
+        "imageAlt": "Open-air timber and stone Yoga Shala pavilion overlooking misty mountain ridges at sunrise",
+        "href": "/yoga-meditation",
+        "ctaLabel": "Explore Yoga & Meditation"
+      },
+      {
+        "badge": "Elemental Living",
+        "title": "Naturopathy and Natural Living",
+        "text": "Preventive wellness education and nature-aligned practices—subject to availability—including Hydrotherapy, Mud Therapy, Sun Therapy, Herbal Steam, balanced rest, and natural daily routines.",
+        "image": "/images/naturopathy-healing.jpg",
+        "imageAlt": "Natural healing elements with copper water vessels, mineral earth bowl, and river stones",
+        "href": "/naturopathy",
+        "ctaLabel": "Explore Naturopathy"
+      }
+    ]
+  },
+  "panchakarma": {
+    "eyebrow": "Supervised Cleansing Lineage",
+    "title": "Panchakarma Detoxification",
+    "lead": "Panchakarma is not a casual relaxation service; it is a structured traditional Ayurvedic cleansing discipline requiring initial physician consultation, individual suitability assessment, and continuous qualified supervision.",
+    "description": "Administered across three classical phases—Purva Karma (preparatory procedures), Pradhana Karma (physician-prescribed principal procedures from Vamana, Virechana, Sneha Vasti, Kashaya Vasti, and Nasya), and Paschat Karma (post-treatment dietary and lifestyle rehabilitation).",
+    "image": "/images/panchakarma-preparations.jpg",
+    "imageAlt": "Traditional Ayurvedic Panchakarma wooden Droni table with brass Shirodhara vessel, kizhi boluses, and herbal oils",
+    "phases": [
+      { "name": "Purva Karma", "detail": "Individual assessment and preparatory oleation and fomentation procedures." },
+      { "name": "Pradhana Karma", "detail": "Physician-selected principal cleansing procedures tailored to guest suitability." },
+      { "name": "Paschat Karma", "detail": "Gradual dietary regulation, rest, and lifestyle rehabilitation guidance." }
+    ],
+    "cta": { "label": "Learn About Panchakarma", "href": "/panchakarma" }
+  },
+  "packagesSection": {
+    "eyebrow": "Structured Wellness Programmes",
+    "title": "Our Signature Wellness Packages",
+    "subtitle": "All programmes are tailored following individual consultation. Package durations, specific session counts, and inclusions are confirmed by our wellness team based on your assessment and approved programme structure.",
+    "packages": [
+      {
+        "name": "Classic Ayurveda Package",
+        "duration": "Custom & Multi-Day Options (Confirm at Enquiry)",
+        "focus": "Foundational Ayurvedic consultation, personalized therapies, yoga, Saatvik meals, and nature walks.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/classic-ayurveda-package"
+      },
+      {
+        "name": "Premium Ayurveda Wellness Package",
+        "duration": "Custom & Multi-Day Options (Confirm at Enquiry)",
+        "focus": "Enhanced individualized Ayurvedic plan, extended therapy sessions, dietary support, and personal wellness assistance.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/premium-ayurveda-package"
+      },
+      {
+        "name": "Panchakarma Healing Programme",
+        "duration": "7 to 14+ Days (Physician-Determined)",
+        "focus": "Medical consultation, suitability screening, Purva Karma, supervised Panchakarma procedures, and Paschat Karma care.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/panchakarma-healing-programme"
+      },
+      {
+        "name": "Rejuvenation & Destress Programme",
+        "duration": "3 to 7+ Days (Confirm at Enquiry)",
+        "focus": "Lifestyle balance, stress-management support, restorative therapies, yoga, meditation, and wholesome routines.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/rejuvenation-destress-programme"
+      },
+      {
+        "name": "Healthy Joints Wellness Programme",
+        "duration": "7 to 14 Days (Confirm at Enquiry)",
+        "focus": "Joint mobility support, physical flexibility, gentle yoga where appropriate, and traditional therapeutic guidance.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/healthy-joints-programme"
+      },
+      {
+        "name": "Yoga & Meditation Retreat",
+        "duration": "3 to 7+ Days (Confirm at Enquiry)",
+        "focus": "Guided yoga, pranayama, meditation, mindful living, nature walks, and Saatvik vegetarian cuisine.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/yoga-meditation-retreat"
+      },
+      {
+        "name": "Detox & Rehabilitation Programme",
+        "duration": "Subject to Individual Assessment",
+        "focus": "Lifestyle guidance, mindfulness, dietary management, and traditional wellness support (non-medical rehabilitation disclaimer applies).",
+        "price": "Contact Us for Package Pricing",
+        "href": "/detox-rehabilitation-programme"
+      },
+      {
+        "name": "Marma & Specific Ailments Programme",
+        "duration": "Subject to Practitioner Assessment",
+        "focus": "Traditional Marma-based wellness support and individualized care where supported by qualified practitioners.",
+        "price": "Contact Us for Package Pricing",
+        "href": "/marma-specific-ailments-programme"
+      }
+    ],
+    "cta": { "label": "Compare All 8 Packages & Inclusions", "href": "/wellness-packages" }
+  },
+  "saatvik": {
+    "eyebrow": "Food, Nutrition & Saatvik Lifestyle",
+    "title": "Farm Fresh to Eat — Pure Vegetarian Saatvik Cuisine",
+    "description": "Nutrition at Blue Hill Lotus is rooted in pure vegetarian Saatvik principles. Freshly prepared seasonal meals—incorporating farm-grown produce where available—are crafted to complement your wellness programme, encourage mindful eating, and support comfortable digestion under professional guidance.",
+    "image": "/images/saatvik-thali.jpg",
+    "imageAlt": "Pure vegetarian South Indian Saatvik meal served on a green banana leaf with red rice, seasonal vegetables, and herbal infusion",
+    "points": [
+      "100% pure vegetarian Saatvik kitchen (no meat, fish, eggs, or alcohol)",
+      "Seasonal ingredients and estate-harvested produce where available",
+      "Simple, freshly cooked dishes aligned with traditional digestive wisdom",
+      "Personalized dietary guidance coordinated with your wellness consultation"
+    ],
+    "cta": { "label": "Explore Saatvik Nutrition", "href": "/saatvik-food-nutrition" }
+  },
+  "experiences": {
+    "eyebrow": "Wellness Experiences in Nature",
+    "title": "Peaceful Spaces for Contemplation and Mindful Presence",
+    "subtitle": "Every corner of our 45-acre mountain estate is shaped to slow the pace of daily life—without artificial resort distractions.",
+    "items": [
+      {
+        "title": "Sai Dhyana Mandir & Dhyana Mandapam",
+        "text": "Dedicated sacred sanctuaries for silent meditation, prayer, inner quietude, and spiritual contemplation surrounded by hillside greenery.",
+        "image": "/images/hero-sai-mandir.webp",
+        "imageAlt": "Sai Dhyana Mandir stone courtyard and garden at Blue Hill Lotus in Sirumalai",
+        "href": "/sai-dhyana-mandir"
+      },
+      {
+        "title": "45-Acre Nature Trails & Plantation Walks",
+        "text": "Unhurried morning and afternoon walks among native trees, botanical herbs, and mountain vistas to reconnect with steady natural rhythms.",
+        "image": "/images/nature-trails.webp",
+        "imageAlt": "Stone walking pathway bordered by green foliage overlooking the Sirumalai hills",
+        "href": "/sirumalai-nature-trails"
+      },
+      {
+        "title": "Open-Air Yoga & Mindful Living Spaces",
+        "text": "Ventilated open-air environments and tranquil garden courtyards designed for restorative breathing, reflection, and quiet rest.",
+        "image": "/images/courtyard-drone.webp",
+        "imageAlt": "Aerial view of tree-shaded courtyard and stone garden pathways at Blue Hill Lotus",
+        "href": "/wellness-environment"
+      }
+    ]
+  },
+  "comparisonTable": {
+    "eyebrow": "Why Choose Blue Hill Lotus?",
+    "title": "A Purpose-Built Holistic Wellness Destination in Sirumalai",
+    "subtitle": "Understanding how Blue Hill Lotus Holistic Wellness Village differs from commercial spas and conventional holiday resorts.",
+    "tableTitle": "Holistic Wellness Village Approach",
+    "headers": ["Dimension", "Conventional Commercial Spa / Resort", "Blue Hill Lotus Holistic Wellness Village", "Guest Value"],
+    "rows": [
+      [
+        "<strong>Core Purpose</strong>",
+        "Entertainment, dining buffets, and cosmetic spa treatments",
+        "Dedicated holistic wellness in Ayurveda, Tamil Siddha, Yoga, Naturopathy & Panchakarma",
+        "<span class=\"badge bg-primary\">Authentic Wellness</span>"
+      ],
+      [
+        "<strong>Natural Setting</strong>",
+        "Dense urban or commercial tourist zones",
+        "Approx. 45 acres at ~3,300 ft in peaceful Sirumalai Hills, Eastern Ghats",
+        "<span class=\"badge bg-success\">Tranquil Environment</span>"
+      ],
+      [
+        "<strong>Assessment & Care</strong>",
+        "Standard menu massages without intake",
+        "Individual consultation, Prakriti/Dosha & suitability evaluation before therapies",
+        "<span class=\"badge bg-secondary\">Guided Care</span>"
+      ],
+      [
+        "<strong>Culinary Standard</strong>",
+        "Heavy processed menus and mixed cuisines",
+        "100% Vegetarian Saatvik cuisine following 'Farm Fresh to Eat' principles",
+        "<span class=\"badge bg-success\">Saatvik Living</span>"
+      ],
+      [
+        "<strong>Contemplative Spaces</strong>",
+        "Loud recreational zones",
+        "Sai Dhyana Mandir, Dhyana Mandapam, and open-air yoga & nature trails",
+        "<span class=\"badge bg-warning text-dark\">Inner Stillness</span>"
+      ]
+    ]
+  },
+  "faq": {
+    "eyebrow": "Answer Engine & Visitor Guide (AEO)",
+    "title": "Direct Answers About Blue Hill Lotus Holistic Wellness Village",
+    "items": [
+      {
+        "question": "What is Blue Hill Lotus Holistic Wellness Village?",
+        "answer": "Blue Hill Lotus Holistic Wellness Village is a dedicated holistic wellness destination situated across approximately 45 acres in the Sirumalai Hills of Tamil Nadu, focused on Ayurveda, Tamil Siddha medical heritage, Yoga, Meditation, Naturopathy, Panchakarma, and pure vegetarian Saatvik living rather than conventional resort entertainment."
+      },
+      {
+        "question": "Where is Blue Hill Lotus located?",
+        "answer": "Blue Hill Lotus Holistic Wellness Village is located along Pudur Main Road in the Sirumalai Hills near Dindigul, Tamil Nadu, India, at an elevation of approximately 3,300 feet above sea level in the Eastern Ghats—about 25 km from Dindigul Railway Junction and 85 km from Madurai Airport (IXM)."
+      },
+      {
+        "question": "Why is Sirumalai suitable for a nature-based wellness retreat?",
+        "answer": "Sirumalai's elevated Eastern Ghats terrain, cooler hill climate compared to surrounding plains, native greenery, medicinal plant heritage, and tranquil walking paths create an unhurried environment free from urban traffic and noise, supporting calm daily routines, mindful walking, and restorative sleep."
+      },
+      {
+        "question": "What Ayurveda services are available at Blue Hill Lotus?",
+        "answer": "Ayurveda services begin with individual Prakriti and Dosha consultation (and Nadi Pariksha pulse assessment where provided), followed by practitioner-guided classical therapies including Abhyanga, Shirodhara, Swedana, Elakizhi, Njavarakizhi, Kati Vasti, Nasya, and supervised Panchakarma programmes, subject to availability and individual suitability."
+      },
+      {
+        "question": "What is traditional Panchakarma?",
+        "answer": "Panchakarma is a structured three-phase classical Ayurvedic cleansing discipline comprising Purva Karma (preparatory oleation and fomentation), Pradhana Karma (physician-prescribed principal procedures selected from Vamana, Virechana, Sneha Vasti, Kashaya Vasti, and Nasya), and Paschat Karma (post-treatment dietary and lifestyle rehabilitation). It is not a casual relaxation service and requires initial medical assessment and qualified supervision."
+      },
+      {
+        "question": "What is the difference between Ayurveda and Siddha?",
+        "answer": "Both are classical Indian systems of holistic well-being, yet they carry distinct lineages: Ayurveda originates in Sanskrit Samhita traditions organized around Vata, Pitta, and Kapha Doshas, while Tamil Siddha medicine originates in ancient Tamil texts of the 18 Siddhars organized around Vali, Azhal, and Iyyam, with deep roots in regional Tamil botanicals, Kayakalpa traditions, and Varmam therapy."
+      },
+      {
+        "question": "What yoga and meditation programmes are available?",
+        "answer": "Blue Hill Lotus offers Hatha Yoga, Gentle Yoga, Restorative Yoga, Siddha-inspired yogic practices, Pranayama, Yoga Nidra, and Guided, Mindfulness, Breathing, Silent, and Nature Meditation alongside Sarva Yoga philosophy (Hatha, Bhakti, Karma, Jnana, and Raja Yoga). Guests also have access to peaceful contemplative spaces including Sai Dhyana Mandir and Dhyana Mandapam, with pacing tailored during intake rather than rigid fabricated schedules."
+      },
+      {
+        "question": "What is included in the wellness packages?",
+        "answer": "Blue Hill Lotus evaluates and offers eight wellness categories—Classic Ayurveda, Premium Ayurveda, Panchakarma Healing, Rejuvenation & Destress, Healthy Joints, Yoga & Meditation Retreat, Detox & Rehabilitation (lifestyle support), and Marma & Specific Ailments. Depending on the approved programme, inclusions cover consultation, tailored therapies, yoga and meditation, vegetarian Saatvik meals ('Farm Fresh to Eat'), nature walks, and accommodation where included in the approved tier. Please contact our wellness desk for exact inclusions and pricing."
+      },
+      {
+        "question": "How can guests enquire about a wellness programme?",
+        "answer": "Guests can enquire directly through the enquiry form on bluehilllotus.in/contact, via WhatsApp or telephone on Primary Reservations (+91 81899 55311), Guest Concierge (+91 82488 07089), or Sanctuary Support (+91 84891 33342), or by emailing reservations@bluehilllotus.com. Preliminary enquiries coordinate consultation screening and approved package pricing."
+      },
+      {
+        "question": "How long do wellness programmes last?",
+        "answer": "Previously published durations include 3 Days / 2 Nights, 7 Days / 6 Nights, 10 Days / 9 Nights, 14 Days / 13 Nights, and longer Panchakarma programmes. Because not every duration applies to every package, exact stay length is confirmed with our wellness team according to programme type and individual practitioner assessment."
+      }
+    ],
+    "cta": { "label": "View Full Wellness FAQs & Policies", "href": "/wellness-faq" }
+  },
+  "enquirySection": {
+    "eyebrow": "Consultation and Booking Enquiry",
+    "title": "Plan Your Personalised Wellness Journey in Sirumalai",
+    "subtitle": "Reach out to our wellness team to request a preliminary consultation, discuss suitable programme durations, or request current approved package pricing."
+  }
+}

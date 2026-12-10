@@ -1,0 +1,102 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import EditableTable from "../components/EditableTable.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import contactData from "../data/contact.json";
+import siteData from "../data/site.json";
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Contact / Enquire Now" },
+];
+---
+
+<MainLayout
+  title={contactData.pageTitle}
+  description={contactData.metaDescription}
+  canonicalPath="/contact"
+  ogImage="/images/hero-sanctuary.webp"
+  breadcrumbs={breadcrumbs}
+  serviceType="Wellness Consultation & Retreat Enquiry"
+  serviceCategory="Reservations & Concierge"
+>
+  <section class="py-3 bg-linen border-bottom border-stone">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 fs-8">
+          <li class="breadcrumb-item"><a href="/" class="text-decoration-none text-primary">Home</a></li>
+          <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">Contact / Enquire Now</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white border-bottom border-stone">
+    <div class="container py-lg-2">
+      <div class="row justify-content-between align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="section-eyebrow">{contactData.hero.eyebrow}</span>
+          <h1 class="display-5 text-primary mb-3">{contactData.hero.title}</h1>
+          <p class="lead text-muted-ink mb-0">{contactData.hero.description}</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a
+            href={siteData.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-lg fw-semibold"
+          >
+            WhatsApp Reservations
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-ivory border-bottom border-stone">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-lg-5">
+          <div class="d-flex flex-column gap-3">
+            {contactData.channels.map((ch) => (
+              <div class="card card-wellness p-4">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">{ch.label}</div>
+                <a href={ch.href} class="h4 font-serif text-primary text-decoration-none mb-1 d-block">
+                  {ch.value}
+                </a>
+                <p class="small text-muted-ink mb-0">{ch.note}</p>
+              </div>
+            ))}
+
+            <div class="card card-ivory p-4">
+              <div class="fs-8 text-uppercase fw-bold text-primary mb-1">Google Maps Location</div>
+              <p class="small text-dark mb-3">{siteData.contact.address}</p>
+              <a
+                href={siteData.contact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-primary btn-sm fw-semibold align-self-start"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <EnquiryForm formId="contactPageEnquiryForm" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container">
+      <EditableTable
+        tableTitle={contactData.travelTable.tableTitle}
+        headers={contactData.travelTable.headers}
+        rows={contactData.travelTable.rows}
+      />
+    </div>
+  </section>
+</MainLayout>

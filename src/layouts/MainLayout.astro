@@ -1,0 +1,494 @@
+---
+import siteData from "../data/site.json";
+import "../styles/global.scss";
+import "aos/dist/aos.css";
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqItems?: FaqItem[];
+  serviceType?: string;
+  serviceCategory?: string;
+}
+
+const {
+  title = siteData.defaultMeta.title,
+  description = siteData.defaultMeta.description,
+  canonicalPath = "/",
+  ogImage = "/images/hero-sirumalai-peaks.webp",
+  breadcrumbs = [],
+  faqItems = [],
+  serviceType = "",
+  serviceCategory = "",
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteData.domain).toString();
+const cleanOgBase = ogImage.replace(/^\/images\//, "").replace(/\.(webp|jpg|jpeg|png)$/i, "");
+const resolvedOgPath = ogImage.startsWith("/images/opt/")
+  ? ogImage
+  : `/images/opt/${cleanOgBase}-lg.webp`;
+const ogImageUrl = new URL(resolvedOgPath, siteData.domain).toString();
+const logoUrl = new URL("/images/opt/logo-160.png", siteData.domain).toString();
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const orgId = `${siteData.domain}/#organization`;
+const websiteId = `${siteData.domain}/#website`;
+const localBizId = `${siteData.domain}/#localbusiness`;
+const webpageId = `${canonicalUrl}#webpage`;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": orgId,
+    name: siteData.siteName,
+    url: siteData.domain,
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+      width: 160,
+      height: 160,
+    },
+    sameAs: [siteData.sisterDomain],
+    email: siteData.contact.email,
+    telephone: siteData.contact.primaryPhoneDisplay,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: siteData.contact.primaryPhoneDisplay,
+        contactType: "reservations",
+        areaServed: "IN",
+        availableLanguage: ["English", "Tamil"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: siteData.contact.conciergePhoneDisplay,
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English", "Tamil"],
+      },
+    ],
+  },
+  {
+    "@type": "LocalBusiness",
+    "@id": localBizId,
+    name: siteData.siteName,
+    description: siteData.defaultMeta.description,
+    url: siteData.domain,
+    image: ogImageUrl,
+    telephone: siteData.contact.primaryPhoneDisplay,
+    email: siteData.contact.email,
+    hasMap: siteData.contact.mapsUrl,
+    parentOrganization: { "@id": orgId },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Pudur Main Road, Sirumalai Hills",
+      addressLocality: "Dindigul",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: siteData.domain,
+    name: siteData.siteName,
+    description: siteData.defaultMeta.description,
+    publisher: { "@id": orgId },
+    inLanguage: "en-IN",
+  },
+  {
+    "@type": "WebPage",
+    "@id": webpageId,
+    url: canonicalUrl,
+    name: title,
+    description: description,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": orgId },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: ogImageUrl,
+    },
+    inLanguage: "en-IN",
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      item: item.href ? new URL(item.href, siteData.domain).toString() : canonicalUrl,
+    })),
+  });
+}
+
+if (serviceType) {
+  graphNodes.push({
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name: serviceType,
+    serviceType: serviceCategory || "Holistic Wellness",
+    description: description,
+    provider: { "@id": orgId },
+    areaServed: {
+      "@type": "Place",
+      name: "Sirumalai Hills, Dindigul, Tamil Nadu, India",
+    },
+    url: canonicalUrl,
+  });
+}
+
+if (faqItems.length > 0) {
+  graphNodes.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
+  });
+}
+
+const structuredGraph = {
+  "@context": "https://schema.org",
+  "@graph": graphNodes,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/images/opt/logo-160.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph & Social Metadata -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteData.siteName} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#183d32" />
+
+    <!-- Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Entity & AEO Graph -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredGraph)} />
+  </head>
+  <body class="d-flex flex-column min-vh-100 pb-5 pb-lg-0">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Sanctuary Bar (Scrolls naturally) -->
+    <div class="top-sanctuary-bar py-2 d-none d-md-block">
+      <div class="container d-flex justify-content-between align-items-center gap-3">
+        <span>{siteData.topBar.leftText}</span>
+        <div class="d-flex align-items-center gap-3">
+          <span>
+            {siteData.topBar.rightLabel}{" "}
+            <a href={siteData.contact.primaryPhoneHref} class="fw-semibold">
+              {siteData.contact.primaryPhoneDisplay}
+            </a>
+          </span>
+          <a href={siteData.contact.emailHref}>{siteData.contact.email}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header (Balanced Two-Tier Editorial Bar on Desktop, Single Drawer on Mobile) -->
+    <header class="sticky-top header-wellness shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-light navbar-wellness py-0" aria-label="Primary Navigation">
+        <div class="container flex-lg-column align-items-lg-stretch">
+          <!-- Brand Row -->
+          <div class="header-brand-row d-flex align-items-center justify-content-between w-100 py-2">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0 me-2" href="/">
+              <picture>
+                <source type="image/webp" srcset="/images/opt/logo-160.webp" />
+                <img
+                  src="/images/opt/logo-160.png"
+                  alt={siteData.siteName}
+                  class="navbar-brand-logo"
+                  width="40"
+                  height="40"
+                />
+              </picture>
+              <div class="d-flex flex-column">
+                <span class="brand-title">{siteData.shortName}</span>
+                <span class="brand-subtitle">Holistic Wellness Village</span>
+              </div>
+            </a>
+
+            <!-- Desktop Quick Actions (Visible >= 992px) -->
+            <div class="d-none d-lg-flex align-items-center gap-2">
+              <a
+                href={siteData.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-primary btn-sm px-3 fw-semibold text-nowrap"
+              >
+                WhatsApp Desk
+              </a>
+              <a href="/contact" class="btn btn-primary btn-sm px-3 fw-semibold text-nowrap">
+                Contact / Enquire Now
+              </a>
+            </div>
+
+            <!-- Mobile / Tablet Menu Toggler (Visible < 992px) -->
+            <button
+              class="navbar-toggler border-stone d-lg-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainNavbar"
+              aria-controls="mainNavbar"
+              aria-expanded="false"
+              aria-label="Toggle navigation menu"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+
+          <!-- Centered Navigation Links Row (Desktop >= 992px) / Collapsible Drawer (< 992px) -->
+          <div class="collapse navbar-collapse header-nav-row justify-content-lg-center" id="mainNavbar">
+            <ul class="navbar-nav align-items-lg-center justify-content-lg-center py-2 py-lg-1">
+              {siteData.navigation.map((item) =>
+                item.children ? (
+                  <li class="nav-item dropdown">
+                    <a
+                      class={`nav-link dropdown-toggle ${currentPath === item.href ? "active" : ""}`}
+                      href={item.href}
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      {item.label}
+                    </a>
+                    <ul class="dropdown-menu">
+                      {item.children.map((child) => (
+                        <li>
+                          <a
+                            class={`dropdown-item ${currentPath === child.href ? "active" : ""}`}
+                            href={child.href}
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : item.isCta ? (
+                  <li class="nav-item d-lg-none mt-2">
+                    <a class="btn btn-primary btn-sm w-100 fw-semibold text-nowrap" href={item.href}>
+                      {item.label}
+                    </a>
+                  </li>
+                ) : (
+                  <li class="nav-item">
+                    <a class={`nav-link ${currentPath === item.href ? "active" : ""}`} href={item.href}>
+                      {item.label}
+                    </a>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Slot -->
+    <main id="main-content" class="flex-grow-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-wellness pt-5 pb-4 mt-auto border-top border-stone">
+      <div class="container">
+        <div class="row gy-4 pb-4 border-bottom border-light border-opacity-25">
+          <div class="col-lg-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <picture>
+                <source type="image/webp" srcset="/images/opt/logo-160.webp" />
+                <img
+                  src="/images/opt/logo-160.png"
+                  alt={siteData.siteName}
+                  width="42"
+                  height="42"
+                  loading="lazy"
+                />
+              </picture>
+              <div>
+                <h5 class="text-white mb-0 font-serif">{siteData.siteName}</h5>
+                <p class="small text-gold-light mb-0">{siteData.tagline}</p>
+              </div>
+            </div>
+            <p class="small mb-3 text-light opacity-75">{siteData.footer.description}</p>
+            <p class="fs-8 text-gold-light mb-0">
+              {siteData.footer.sisterNote}{" "}
+              <a
+                href={siteData.sisterDomain}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-decoration-underline text-white"
+              >
+                www.bluehilllotus.com
+              </a>
+            </p>
+          </div>
+
+          {siteData.footer.columns.map((col) => (
+            <div class="col-sm-6 col-lg-2">
+              <h6 class="text-white font-serif fs-5 mb-3">{col.title}</h6>
+              <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                {col.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div class="col-lg-3">
+            <h6 class="text-white font-serif fs-5 mb-3">Wellness Reservations &amp; Desk</h6>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li>
+                <span class="text-gold-light">{siteData.contact.primaryPhoneLabel}:</span>{" "}
+                <a href={siteData.contact.primaryPhoneHref} class="fw-semibold text-white">
+                  {siteData.contact.primaryPhoneDisplay}
+                </a>
+              </li>
+              <li>
+                <span class="text-gold-light">{siteData.contact.conciergePhoneLabel}:</span>{" "}
+                <a href={siteData.contact.conciergePhoneHref}>{siteData.contact.conciergePhoneDisplay}</a>
+              </li>
+              <li>
+                <span class="text-gold-light">{siteData.contact.supportPhoneLabel}:</span>{" "}
+                <a href={siteData.contact.supportPhoneHref}>{siteData.contact.supportPhoneDisplay}</a>
+              </li>
+              <li>
+                <span class="text-gold-light">Email:</span>{" "}
+                <a href={siteData.contact.emailHref}>{siteData.contact.email}</a>
+              </li>
+              <li class="pt-1 text-light opacity-75">{siteData.contact.address}</li>
+              <li>
+                <a
+                  href={siteData.contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gold-light text-decoration-underline"
+                >
+                  View Location on Google Maps &rarr;
+                </a>
+              </li>
+            </ul>
+            <a
+              href={siteData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-sm w-100"
+            >
+              WhatsApp Wellness Desk
+            </a>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 fs-8 text-light opacity-75">
+          <div>&copy; {new Date().getFullYear()} {siteData.siteName}. All rights reserved.</div>
+          <div>Sirumalai Hills, Dindigul, Tamil Nadu, India · Dedicated Wellness Portal</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Concierge Bar -->
+    <div class="d-lg-none mobile-concierge-bar py-2 px-3 shadow">
+      <div class="container-fluid px-0">
+        <div class="row g-2">
+          <div class="col-4">
+            <a href={siteData.contact.primaryPhoneHref} class="btn btn-outline-ivory btn-sm w-100 fs-8">
+              Call Desk
+            </a>
+          </div>
+          <div class="col-4">
+            <a
+              href={siteData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-sm w-100 fs-8"
+            >
+              WhatsApp
+            </a>
+          </div>
+          <div class="col-4">
+            <a href="/contact" class="btn btn-light btn-sm w-100 fs-8 fw-semibold text-primary">
+              Enquire
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5, AOS, and Lenis Smooth Scroll -->
+    <script>
+      import "bootstrap/dist/js/bootstrap.bundle.min.js";
+      import AOS from "aos";
+      import Lenis from "lenis";
+
+      AOS.init({
+        duration: 600,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 36,
+      });
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion) {
+        const lenis = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+      }
+    </script>
+  </body>
+</html>

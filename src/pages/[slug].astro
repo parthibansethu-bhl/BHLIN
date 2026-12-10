@@ -1,0 +1,506 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import EditableTable from "../components/EditableTable.astro";
+import ResponsivePicture from "../components/ResponsivePicture.astro";
+import subpagesData from "../data/subpages.json";
+import siteData from "../data/site.json";
+
+export async function getStaticPaths() {
+  return subpagesData.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface SectionBlock {
+  title: string;
+  body: string;
+}
+
+interface TherapyDetails {
+  introduction: string;
+  traditionalPurpose: string;
+  treatmentProcess: string;
+  duration: string;
+  supervision: string;
+  precautions: string;
+  enquiryText: string;
+}
+
+interface PackageDetails {
+  packageName: string;
+  duration: string;
+  wellnessObjective: string;
+  consultationDetails: string;
+  treatmentsIncluded: string;
+  numberOfSessions: string;
+  yogaAndMeditation: string;
+  foodAndDietaryInclusions: string;
+  accommodationInclusions: string;
+  additionalServices: string;
+  exclusions: string;
+  packagePrice: string;
+  enquiryNote: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface PageData {
+  slug: string;
+  category?: string;
+  eyebrow?: string;
+  pageTitle: string;
+  heading: string;
+  description: string;
+  heroImage?: string;
+  heroImageAlt?: string;
+  highlights?: string[];
+  sections?: SectionBlock[];
+  therapyDetails?: TherapyDetails;
+  packageDetails?: PackageDetails;
+  faq?: FaqItem[];
+  relatedSlugs?: string[];
+  childSlugs?: string[];
+  phaseStep?: number;
+  serviceType?: string;
+  table: {
+    tableTitle: string;
+    headers: string[];
+    rows: string[][];
+  };
+}
+
+const { page } = Astro.props as { page: PageData };
+
+const childPages = (page.childSlugs || [])
+  .map((s) => subpagesData.find((p) => p.slug === s))
+  .filter(Boolean) as PageData[];
+
+const relatedPages = (page.relatedSlugs || [])
+  .map((s) => subpagesData.find((p) => p.slug === s))
+  .filter(Boolean) as PageData[];
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  ...(page.category ? [{ label: page.category }] : []),
+  { label: page.heading },
+];
+
+const panchakarmaPhases = [
+  { step: 1, title: "Purva Karma", href: "/purva-karma" },
+  { step: 2, title: "Pradhana Karma", href: "/pradhana-karma" },
+  { step: 3, title: "Paschat Karma", href: "/paschat-karma" },
+];
+---
+
+<MainLayout
+  title={page.pageTitle}
+  description={page.description}
+  canonicalPath={`/${page.slug}`}
+  ogImage={page.heroImage || "/images/hero-sirumalai-peaks.webp"}
+  breadcrumbs={breadcrumbs}
+  faqItems={page.faq || []}
+  serviceType={page.serviceType || page.heading}
+  serviceCategory={page.category || "Holistic Wellness"}
+>
+  <!-- Breadcrumbs -->
+  <section class="py-3 bg-linen border-bottom border-stone">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 fs-8">
+          <li class="breadcrumb-item">
+            <a href="/" class="text-decoration-none text-primary">Home</a>
+          </li>
+          {page.category && <li class="breadcrumb-item text-muted-ink">{page.category}</li>}
+          <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">
+            {page.heading}
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Panchakarma 3-Phase Journey Indicator (Shown on Phase Pages) -->
+  {page.phaseStep && (
+    <section class="py-3 bg-sage-wash border-bottom border-stone">
+      <div class="container">
+        <div class="row g-2 align-items-center">
+          {panchakarmaPhases.map((ph) => (
+            <div class="col-md-4">
+              <a
+                href={ph.href}
+                class={`d-flex align-items-center gap-2 p-2 rounded-3 text-decoration-none border ${
+                  page.phaseStep === ph.step
+                    ? "bg-white border-primary fw-semibold text-primary shadow-sm"
+                    : "border-stone text-muted-ink bg-ivory"
+                }`}
+              >
+                <span class={`phase-step-badge ${page.phaseStep === ph.step ? "phase-step-badge-active" : ""}`}>
+                  0{ph.step}
+                </span>
+                <span class="small">{ph.title}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Editorial Page Hero -->
+  <section class="py-5 bg-white border-bottom border-stone">
+    <div class="container py-lg-2">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class={page.heroImage ? "col-lg-6" : "col-lg-10"}>
+          {page.eyebrow && <span class="section-eyebrow">{page.eyebrow}</span>}
+          <h1 class="display-5 fw-semibold text-primary mb-3" data-aos="fade-up">
+            {page.heading}
+          </h1>
+          <p class="lead text-muted-ink mb-4" data-aos="fade-up" data-aos-delay="75">
+            {page.description}
+          </p>
+
+          {page.highlights && page.highlights.length > 0 && (
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-4" data-aos="fade-up" data-aos-delay="125">
+              {page.highlights.map((item) => (
+                <li class="d-flex align-items-start gap-2 small">
+                  <span class="text-gold fw-bold">&bull;</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div class="d-flex flex-wrap gap-2" data-aos="fade-up" data-aos-delay="165">
+            <a href="/contact" class="btn btn-primary fw-semibold">
+              Book Consultation / Enquire
+            </a>
+            <a
+              href={siteData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-primary fw-semibold"
+            >
+              WhatsApp Wellness Desk
+            </a>
+          </div>
+        </div>
+
+        {page.heroImage && (
+          <div class="col-lg-6" data-aos="fade-up">
+            <ResponsivePicture
+              src={page.heroImage}
+              alt={page.heroImageAlt || page.heading}
+              class="subpage-hero-media shadow-sm border border-stone"
+              sizes="(max-width: 991px) 100vw, 50vw"
+              loading="eager"
+              fetchpriority="high"
+              width={1200}
+              height={750}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Sections -->
+  {page.sections && page.sections.length > 0 && (
+    <section class="py-5 bg-ivory border-bottom border-stone">
+      <div class="container">
+        <div class="row g-4">
+          {page.sections.map((sec, idx) => (
+            <div
+              class={page.sections && page.sections.length === 1 ? "col-lg-10" : page.sections && page.sections.length === 3 ? "col-lg-4" : "col-lg-6"}
+              data-aos="fade-up"
+              data-aos-delay={idx * 60}
+            >
+              <div class="card card-wellness p-4 h-100">
+                <h2 class="h3 text-primary mb-3">{sec.title}</h2>
+                <p class="text-muted-ink mb-0 small">{sec.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Pillar Child Directory (Distinctive Pillar Overview Layout) -->
+  {childPages.length > 0 && (
+    <section class="py-5 bg-sage-wash border-bottom border-stone">
+      <div class="container">
+        <div class="mb-4">
+          <span class="section-eyebrow">Explore Within {page.category}</span>
+          <h2 class="h2 text-primary mb-0">Dedicated Topics, Therapies &amp; Guidance</h2>
+        </div>
+        <div class="row g-3">
+          {childPages.map((child, idx) => (
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={(idx % 3) * 60}>
+              <div class="card card-wellness p-4 h-100 d-flex flex-column">
+                <div class="fs-8 text-botanical fw-semibold mb-1">{child.eyebrow || child.category}</div>
+                <h3 class="h4 text-primary mb-2">{child.heading}</h3>
+                <p class="small text-muted-ink flex-grow-1 mb-3">
+                  {child.description.length > 120 ? child.description.slice(0, 120) + "..." : child.description}
+                </p>
+                <a href={`/${child.slug}`} class="small fw-semibold text-primary text-decoration-none stretched-link">
+                  View Details &rarr;
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Therapy Details Card (Ayurveda & Consultation Pages) -->
+  {page.therapyDetails && (
+    <section class="py-5 bg-ivory border-bottom border-stone">
+      <div class="container">
+        <div class="card card-wellness p-4 p-lg-5" data-aos="fade-up">
+          <span class="section-eyebrow">Verified Therapy Guidance</span>
+          <h2 class="h2 text-primary mb-4">Clinical Overview, Process &amp; Precautions</h2>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h3 class="h5 text-primary">Introduction</h3>
+              <p class="small text-muted-ink">{page.therapyDetails.introduction}</p>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5 text-primary">Traditional Purpose</h3>
+              <p class="small text-muted-ink">{page.therapyDetails.traditionalPurpose}</p>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5 text-primary">Treatment Process</h3>
+              <p class="small text-muted-ink">{page.therapyDetails.treatmentProcess}</p>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5 text-primary">Duration (When Verified)</h3>
+              <p class="small text-muted-ink">{page.therapyDetails.duration}</p>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5 text-primary">Professional Supervision</h3>
+              <p class="small text-muted-ink mb-md-0">{page.therapyDetails.supervision}</p>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-linen rounded-3 border border-stone h-100">
+                <h3 class="h5 text-primary">Important Precautions</h3>
+                <p class="small text-dark mb-0">{page.therapyDetails.precautions}</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-top border-stone d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <span class="small text-muted-ink">{page.therapyDetails.enquiryText}</span>
+            <a href="/contact" class="btn btn-gold btn-sm text-nowrap">
+              Enquire for This Therapy &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Complete 13-Field Wellness Package Specification Card -->
+  {page.packageDetails && (
+    <section class="py-5 bg-ivory border-bottom border-stone">
+      <div class="container">
+        <div class="card card-wellness p-4 p-lg-5" data-aos="fade-up">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-stone">
+            <div>
+              <span class="section-eyebrow">Complete Programme Specification</span>
+              <h2 class="h2 text-primary mb-0">{page.packageDetails.packageName}</h2>
+            </div>
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+              {page.packageDetails.packagePrice}
+            </span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 bg-linen rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Duration</div>
+                <p class="small mb-0">{page.packageDetails.duration}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-linen rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Wellness Objective</div>
+                <p class="small mb-0">{page.packageDetails.wellnessObjective}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Consultation Details</div>
+                <p class="small mb-0">{page.packageDetails.consultationDetails}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Treatments Included</div>
+                <p class="small mb-0">{page.packageDetails.treatmentsIncluded}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Number of Treatment Sessions</div>
+                <p class="small mb-0">{page.packageDetails.numberOfSessions}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Yoga &amp; Meditation</div>
+                <p class="small mb-0">{page.packageDetails.yogaAndMeditation}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Food &amp; Dietary Inclusions</div>
+                <p class="small mb-0">{page.packageDetails.foodAndDietaryInclusions}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Accommodation Inclusions</div>
+                <p class="small mb-0">{page.packageDetails.accommodationInclusions}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-white border border-stone rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-botanical mb-1">Additional Services</div>
+                <p class="small mb-0">{page.packageDetails.additionalServices}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 bg-linen rounded-3 h-100">
+                <div class="fs-8 text-uppercase fw-bold text-primary mb-1">Eligibility, Exclusions &amp; Boundaries</div>
+                <p class="small mb-0">{page.packageDetails.exclusions}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top border-stone d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <span class="small text-muted-ink">{page.packageDetails.enquiryNote}</span>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/contact" class="btn btn-primary btn-sm fw-semibold">
+                Request Package Quote
+              </a>
+              <a
+                href={siteData.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-sm"
+              >
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Data-Driven Specification Table -->
+  <section id="table-section" class="py-5 bg-white border-bottom border-stone">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-12">
+          <EditableTable
+            tableTitle={page.table.tableTitle}
+            headers={page.table.headers}
+            rows={page.table.rows}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page FAQ Accordion -->
+  {page.faq && page.faq.length > 0 && (
+    <section class="py-5 bg-ivory border-bottom border-stone">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <span class="section-eyebrow">Direct Answers (AEO)</span>
+            <h2 class="h2 text-primary mb-4">Frequently Asked Questions</h2>
+            <div class="accordion shadow-sm" id="subpageFaqAccordion">
+              {page.faq.map((item, idx) => (
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class={`accordion-button fw-semibold ${idx !== 0 ? "collapsed" : ""}`}
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target={`#subFaq${idx}`}
+                      aria-expanded={idx === 0 ? "true" : "false"}
+                      aria-controls={`subFaq${idx}`}
+                    >
+                      {item.question}
+                    </button>
+                  </h3>
+                  <div
+                    id={`subFaq${idx}`}
+                    class={`accordion-collapse collapse ${idx === 0 ? "show" : ""}`}
+                    data-bs-parent="#subpageFaqAccordion"
+                  >
+                    <div class="accordion-body small text-muted-ink">{item.answer}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Related Wellness Pages -->
+  {relatedPages.length > 0 && (
+    <section class="py-5 bg-linen border-bottom border-stone">
+      <div class="container">
+        <span class="section-eyebrow">Continue Exploring</span>
+        <h2 class="h3 text-primary mb-4">Related Wellness Topics</h2>
+        <div class="row g-3">
+          {relatedPages.map((rel) => (
+            <div class="col-md-4">
+              <div class="card card-wellness h-100 p-4 d-flex flex-column">
+                <div class="fs-8 text-botanical fw-semibold mb-1">{rel.category}</div>
+                <h3 class="h5 mb-2">{rel.heading}</h3>
+                <p class="small text-muted-ink flex-grow-1 mb-3">
+                  {rel.description.length > 110 ? rel.description.slice(0, 110) + "..." : rel.description}
+                </p>
+                <a href={`/${rel.slug}`} class="small fw-semibold text-primary text-decoration-none stretched-link">
+                  Read More &rarr;
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Sanctuary Enquiry Banner -->
+  <section class="py-5 bg-forest text-white">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-8">
+          <h2 class="h2 text-white mb-2">Speak With Our Wellness Desk in Sirumalai</h2>
+          <p class="small text-light opacity-75 mb-0">
+            Primary Reservations: {siteData.contact.primaryPhoneDisplay} · Guest Concierge: {siteData.contact.conciergePhoneDisplay} · Sanctuary Support: {siteData.contact.supportPhoneDisplay}
+          </p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+          <a href="/contact" class="btn btn-gold">
+            Enquire Now
+          </a>
+          <a href={siteData.contact.primaryPhoneHref} class="btn btn-outline-ivory">
+            Call {siteData.contact.primaryPhoneDisplay}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

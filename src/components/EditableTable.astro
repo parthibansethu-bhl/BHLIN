@@ -1,0 +1,43 @@
+---
+interface Props {
+  tableTitle?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+const { tableTitle, headers = [], rows = [] } = Astro.props;
+---
+
+<div class="card card-wellness shadow-sm my-4 overflow-hidden" data-aos="fade-up">
+  {tableTitle && (
+    <div class="card-header bg-white py-3 px-4 border-bottom border-stone">
+      <h3 class="card-title h4 mb-0 fw-semibold text-primary font-serif">{tableTitle}</h3>
+    </div>
+  )}
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-wellness align-middle mb-0">
+        {headers.length > 0 && (
+          <thead>
+            <tr>
+              {headers.map((header) => (
+                <th scope="col" class="py-3 px-4 fw-semibold text-uppercase">
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              {row.map((cell) => (
+                <td class="py-3 px-4" set:html={cell} />
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

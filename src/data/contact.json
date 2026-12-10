@@ -1,0 +1,77 @@
+{
+  "pageTitle": "Contact & Wellness Enquiry | Blue Hill Lotus Holistic Wellness Village, Sirumalai",
+  "metaDescription": "Enquire about Ayurveda, Tamil Siddha, Panchakarma, Yoga, Naturopathy programmes, consultations, and package pricing at Blue Hill Lotus Holistic Wellness Village in Sirumalai Hills, Tamil Nadu.",
+  "canonicalUrl": "https://www.bluehilllotus.in/contact",
+  "hero": {
+    "eyebrow": "Consultation & Wellness Enquiries",
+    "title": "Begin a Conversation With Our Wellness Desk",
+    "description": "Share your wellness goals, preferred programme, and tentative dates. Our Sirumalai team coordinates preliminary consultations, verified programme availability, and custom package quotations."
+  },
+  "channels": [
+    {
+      "label": "Primary Reservations",
+      "value": "+91 81899 55311",
+      "href": "tel:+918189955311",
+      "note": "Direct phone & WhatsApp wellness enquiries"
+    },
+    {
+      "label": "Guest Concierge",
+      "value": "+91 82488 07089",
+      "href": "tel:+918248807089",
+      "note": "Arrival coordination & stay guidance"
+    },
+    {
+      "label": "Sanctuary Support",
+      "value": "+91 84891 33342",
+      "href": "tel:+918489133342",
+      "note": "On-site sanctuary assistance"
+    },
+    {
+      "label": "Official Email",
+      "value": "reservations@bluehilllotus.com",
+      "href": "mailto:reservations@bluehilllotus.com",
+      "note": "Detailed programme & consultation requests"
+    }
+  ],
+  "form": {
+    "title": "Wellness Consultation & Package Enquiry Form",
+    "subtitle": "Complete the fields below to send your enquiry directly via WhatsApp or email to our wellness desk. No advance payment is collected online.",
+    "programmes": [
+      "Classic Ayurveda Package",
+      "Premium Ayurveda Wellness Package",
+      "Panchakarma Healing Programme",
+      "Rejuvenation & Destress Programme",
+      "Healthy Joints Wellness Programme",
+      "Yoga & Meditation Retreat",
+      "Detox & Rehabilitation Programme",
+      "Marma & Specific Ailments Programme",
+      "Ayurvedic / Siddha Consultation Only",
+      "Customised Wellness Programme"
+    ],
+    "durations": [
+      "3 Days / 2 Nights (Enquire Availability)",
+      "7 Days / 6 Nights (Enquire Availability)",
+      "10 Days / 9 Nights (Enquire Availability)",
+      "14 Days / 13 Nights (Enquire Availability)",
+      "Longer Panchakarma Programme (21+ Days)",
+      "Flexible / Recommend After Consultation"
+    ],
+    "guestOptions": [
+      "1 Guest (Solo Wellness Stay)",
+      "2 Guests",
+      "3 Guests",
+      "4 Guests",
+      "5+ Guests (Family / Group)"
+    ]
+  },
+  "travelTable": {
+    "tableTitle": "Reaching Sirumalai Hills, Dindigul, Tamil Nadu",
+    "headers": ["Transit Hub", "Approximate Distance", "Approximate Drive Time", "Notes"],
+    "rows": [
+      ["<strong>Dindigul Railway Junction</strong>", "~25 km", "45 – 55 mins", "Nearest major rail junction before ascending the Sirumalai ghat road"],
+      ["<strong>Madurai Airport (IXM)</strong>", "~85 km", "2 hours", "Nearest domestic & international airport"],
+      ["<strong>Tiruchirappalli Airport (TRZ)</strong>", "~125 km", "2.5 hours", "Connected via Dindigul highway"],
+      ["<strong>Coimbatore Airport (CJB)</strong>", "~190 km", "3.5 hours", "Regional air transit option"]
+    ]
+  }
+}

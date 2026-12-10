@@ -1,0 +1,487 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import EditableTable from "../components/EditableTable.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import ResponsivePicture from "../components/ResponsivePicture.astro";
+import homeData from "../data/home.json";
+import siteData from "../data/site.json";
+import contactData from "../data/contact.json";
+
+const {
+  pageTitle,
+  metaDescription,
+  hero,
+  welcome,
+  sirumalai,
+  philosophy,
+  disciplines,
+  panchakarma,
+  packagesSection,
+  saatvik,
+  experiences,
+  comparisonTable,
+  faq,
+  enquirySection,
+} = homeData;
+---
+
+<MainLayout
+  title={pageTitle}
+  description={metaDescription}
+  canonicalPath="/"
+  ogImage={hero.image}
+  faqItems={faq.items}
+  serviceType="Holistic Wellness Village — Ayurveda, Tamil Siddha, Yoga, Naturopathy & Panchakarma"
+  serviceCategory="Holistic Wellness Retreat"
+>
+  <!-- 1. Hero Section -->
+  <section class="hero-wellness">
+    <ResponsivePicture
+      src={hero.image}
+      alt={hero.imageAlt}
+      class="hero-wellness-img"
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      width={1600}
+      height={900}
+    />
+    <div class="hero-wellness-scrim py-5">
+      <div class="container py-lg-4">
+        <div class="row">
+          <div class="col-lg-10 col-xl-9">
+            <span class="section-eyebrow section-eyebrow-light" data-aos="fade-down">
+              {hero.eyebrow}
+            </span>
+            <h1 class="display-3 fw-semibold text-white mb-3" data-aos="fade-up" data-aos-delay="75">
+              {hero.title}
+            </h1>
+            <p class="lead text-light opacity-90 mb-4 max-w-680" data-aos="fade-up" data-aos-delay="125">
+              {hero.subtitle}
+            </p>
+            <div class="d-flex flex-wrap gap-2 gap-sm-3 mb-5" data-aos="fade-up" data-aos-delay="175">
+              <a href={hero.primaryCta.href} class="btn btn-gold btn-lg px-3 px-sm-4">
+                {hero.primaryCta.label}
+              </a>
+              <a href={hero.secondaryCta.href} class="btn btn-light btn-lg px-3 px-sm-4 text-primary fw-semibold">
+                {hero.secondaryCta.label}
+              </a>
+              <a href={hero.tertiaryCta.href} class="btn btn-outline-ivory btn-lg px-3 px-sm-4">
+                {hero.tertiaryCta.label}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 pt-3 border-top border-light border-opacity-25" data-aos="fade-up" data-aos-delay="220">
+          {hero.highlights.map((item) => (
+            <div class="col-6 col-lg-3">
+              <div class="h4 font-serif text-gold-light mb-0">{item.value}</div>
+              <div class="fs-8 text-light opacity-75">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Welcome to Blue Hill Lotus -->
+  <section class="py-5 bg-ivory border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="section-eyebrow">{welcome.eyebrow}</span>
+          <h2 class="display-5 mb-3">{welcome.title}</h2>
+          <div class="editorial-rule mb-4"></div>
+          <p class="lead text-primary fw-medium mb-3">{welcome.lead}</p>
+          {welcome.paragraphs.map((p) => (
+            <p class="text-muted-ink mb-3">{p}</p>
+          ))}
+          <a href={welcome.cta.href} class="btn btn-outline-primary mt-2 fw-semibold">
+            {welcome.cta.label} &rarr;
+          </a>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <ResponsivePicture
+            src={welcome.image}
+            alt={welcome.imageAlt}
+            class="editorial-media-frame shadow-sm border border-stone"
+            sizes="(max-width: 991px) 100vw, 50vw"
+            loading="lazy"
+            width={1200}
+            height={750}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Discover the Natural Beauty of Sirumalai -->
+  <section class="py-5 bg-white border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="section-eyebrow">{sirumalai.eyebrow}</span>
+          <h2 class="display-5 mb-3">{sirumalai.title}</h2>
+          <p class="text-muted-ink mb-4">{sirumalai.description}</p>
+          <div class="d-flex flex-column gap-3 mb-4">
+            {sirumalai.features.map((feat) => (
+              <div class="p-3 card-ivory">
+                <h3 class="h5 mb-1 text-primary">{feat.title}</h3>
+                <p class="small text-muted-ink mb-0">{feat.text}</p>
+              </div>
+            ))}
+          </div>
+          <a href={sirumalai.cta.href} class="btn btn-primary fw-semibold">
+            {sirumalai.cta.label} &rarr;
+          </a>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <ResponsivePicture
+            src={sirumalai.image}
+            alt={sirumalai.imageAlt}
+            class="editorial-media-frame shadow-sm border border-stone"
+            sizes="(max-width: 991px) 100vw, 50vw"
+            loading="lazy"
+            width={1200}
+            height={750}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Our Holistic Wellness Philosophy -->
+  <section class="py-5 bg-forest text-white">
+    <div class="container py-lg-4">
+      <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+        <div class="col-lg-9">
+          <span class="section-eyebrow section-eyebrow-light">{philosophy.eyebrow}</span>
+          <h2 class="display-4 text-white fst-italic mb-3">&ldquo;{philosophy.quote}&rdquo;</h2>
+          <p class="lead text-light opacity-75 mb-0">{philosophy.description}</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {philosophy.pillars.map((pillar, idx) => (
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay={idx * 80}>
+            <div class="h-100 p-4 rounded-3 bg-forest-panel">
+              <div class="card-pillar-number mb-3">{pillar.number}</div>
+              <h3 class="h4 text-white mb-2">{pillar.title}</h3>
+              <p class="small text-light opacity-75 mb-0">{pillar.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-4 pt-2" data-aos="fade-up">
+        <a href={philosophy.cta.href} class="btn btn-outline-ivory fw-semibold">
+          {philosophy.cta.label} &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Core Wellness Disciplines -->
+  <section id="wellness-pillars" class="py-5 bg-ivory border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="text-center max-w-780 mx-auto mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">{disciplines.eyebrow}</span>
+        <h2 class="display-5 mb-3">{disciplines.title}</h2>
+        <p class="text-muted-ink mb-0">{disciplines.subtitle}</p>
+      </div>
+
+      <div class="row g-4">
+        {disciplines.cards.map((card, idx) => (
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay={(idx % 2) * 80}>
+            <article class="card card-wellness h-100 overflow-hidden">
+              <ResponsivePicture
+                src={card.image}
+                alt={card.imageAlt}
+                class="editorial-card-img"
+                sizes="(max-width: 767px) 100vw, 50vw"
+                loading="lazy"
+                width={960}
+                height={600}
+              />
+              <div class="card-body p-4 d-flex flex-column">
+                <span class="badge bg-sage-wash text-primary border border-sage align-self-start mb-2 px-3 py-1">
+                  {card.badge}
+                </span>
+                <h3 class="h3 mb-2">{card.title}</h3>
+                <p class="text-muted-ink small flex-grow-1 mb-3">{card.text}</p>
+                <a href={card.href} class="btn btn-outline-primary btn-sm align-self-start fw-semibold stretched-link">
+                  {card.ctaLabel} &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Panchakarma Detoxification -->
+  <section class="py-5 bg-sage-wash border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6" data-aos="fade-up">
+          <ResponsivePicture
+            src={panchakarma.image}
+            alt={panchakarma.imageAlt}
+            class="editorial-media-frame shadow-sm border border-stone"
+            sizes="(max-width: 991px) 100vw, 50vw"
+            loading="lazy"
+            width={1200}
+            height={750}
+          />
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="section-eyebrow">{panchakarma.eyebrow}</span>
+          <h2 class="display-5 mb-3">{panchakarma.title}</h2>
+          <p class="fw-medium text-primary mb-2">{panchakarma.lead}</p>
+          <p class="text-muted-ink small mb-4">{panchakarma.description}</p>
+
+          <div class="row g-3 mb-4">
+            {panchakarma.phases.map((phase, idx) => (
+              <div class="col-sm-4">
+                <div class="p-3 bg-white rounded-3 border border-stone h-100">
+                  <div class="phase-step-badge mb-2">0{idx + 1}</div>
+                  <h3 class="h5 text-primary mb-1">{phase.name}</h3>
+                  <p class="fs-8 text-muted-ink mb-0">{phase.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <a href={panchakarma.cta.href} class="btn btn-primary fw-semibold">
+            {panchakarma.cta.label} &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Signature Wellness Packages -->
+  <section class="py-5 bg-white border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-5" data-aos="fade-up">
+        <div class="max-w-780">
+          <span class="section-eyebrow">{packagesSection.eyebrow}</span>
+          <h2 class="display-5 mb-2">{packagesSection.title}</h2>
+          <p class="text-muted-ink mb-0">{packagesSection.subtitle}</p>
+        </div>
+        <a href={packagesSection.cta.href} class="btn btn-outline-primary fw-semibold text-nowrap">
+          {packagesSection.cta.label} &rarr;
+        </a>
+      </div>
+
+      <div class="row g-3">
+        {packagesSection.packages.map((pkg, idx) => (
+          <div class="col-md-6 col-xl-3" data-aos="fade-up" data-aos-delay={(idx % 4) * 60}>
+            <div class="card card-wellness h-100 p-4 d-flex flex-column">
+              <div class="fs-8 text-uppercase fw-semibold text-botanical mb-1">{pkg.duration}</div>
+              <h3 class="h4 mb-2">{pkg.name}</h3>
+              <p class="small text-muted-ink flex-grow-1 mb-3">{pkg.focus}</p>
+              <div class="pt-3 border-top border-stone">
+                <div class="fs-8 fw-semibold text-primary mb-2">{pkg.price}</div>
+                <a href={pkg.href} class="btn btn-sm btn-outline-primary w-100 fw-semibold stretched-link">
+                  View Full Inclusions &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Saatvik Food & Mindful Nutrition -->
+  <section class="py-5 bg-linen border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="section-eyebrow">{saatvik.eyebrow}</span>
+          <h2 class="display-5 mb-3">{saatvik.title}</h2>
+          <p class="text-muted-ink mb-4">{saatvik.description}</p>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
+            {saatvik.points.map((pt) => (
+              <li class="d-flex align-items-start gap-2 small">
+                <span class="text-gold fw-bold">&bull;</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={saatvik.cta.href} class="btn btn-primary fw-semibold">
+            {saatvik.cta.label} &rarr;
+          </a>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <ResponsivePicture
+            src={saatvik.image}
+            alt={saatvik.imageAlt}
+            class="editorial-media-frame shadow-sm border border-stone"
+            sizes="(max-width: 991px) 100vw, 50vw"
+            loading="lazy"
+            width={1200}
+            height={750}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Wellness Experiences in Nature -->
+  <section class="py-5 bg-ivory border-bottom border-stone">
+    <div class="container py-lg-4">
+      <div class="text-center max-w-780 mx-auto mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">{experiences.eyebrow}</span>
+        <h2 class="display-5 mb-2">{experiences.title}</h2>
+        <p class="text-muted-ink mb-0">{experiences.subtitle}</p>
+      </div>
+
+      <div class="row g-4">
+        {experiences.items.map((item, idx) => (
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay={idx * 80}>
+            <div class="card card-wellness h-100 overflow-hidden">
+              <ResponsivePicture
+                src={item.image}
+                alt={item.imageAlt}
+                class="editorial-card-img"
+                sizes="(max-width: 991px) 100vw, 33vw"
+                loading="lazy"
+                width={800}
+                height={500}
+              />
+              <div class="card-body p-4 d-flex flex-column">
+                <h3 class="h4 mb-2">{item.title}</h3>
+                <p class="small text-muted-ink flex-grow-1 mb-3">{item.text}</p>
+                <a href={item.href} class="text-primary small fw-semibold text-decoration-none stretched-link">
+                  Discover Space &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Why Choose Blue Hill Lotus? -->
+  <section class="py-5 bg-white border-bottom border-stone">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-780 mx-auto mb-4" data-aos="fade-up">
+        <span class="section-eyebrow">{comparisonTable.eyebrow}</span>
+        <h2 class="display-5 mb-2">{comparisonTable.title}</h2>
+        <p class="text-muted-ink mb-0">{comparisonTable.subtitle}</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-11">
+          <EditableTable
+            tableTitle={comparisonTable.tableTitle}
+            headers={comparisonTable.headers}
+            rows={comparisonTable.rows}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Answer Engine & Frequently Asked Questions -->
+  <section class="py-5 bg-ivory border-bottom border-stone">
+    <div class="container py-lg-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="text-center mb-4" data-aos="fade-up">
+            <span class="section-eyebrow">{faq.eyebrow}</span>
+            <h2 class="display-5 mb-2">{faq.title}</h2>
+          </div>
+
+          <div class="accordion shadow-sm" id="homeFaqAccordion" data-aos="fade-up">
+            {faq.items.map((item, idx) => (
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class={`accordion-button fw-semibold ${idx !== 0 ? "collapsed" : ""}`}
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target={`#faqCollapse${idx}`}
+                    aria-expanded={idx === 0 ? "true" : "false"}
+                    aria-controls={`faqCollapse${idx}`}
+                  >
+                    {item.question}
+                  </button>
+                </h3>
+                <div
+                  id={`faqCollapse${idx}`}
+                  class={`accordion-collapse collapse ${idx === 0 ? "show" : ""}`}
+                  data-bs-parent="#homeFaqAccordion"
+                >
+                  <div class="accordion-body small text-muted-ink">{item.answer}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="text-center mt-4">
+            <a href={faq.cta.href} class="btn btn-outline-primary btn-sm fw-semibold">
+              {faq.cta.label} &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Consultation and Booking Enquiry -->
+  <section id="enquiry" class="py-5 bg-linen">
+    <div class="container py-lg-4">
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-lg-5" data-aos="fade-up">
+          <span class="section-eyebrow">{enquirySection.eyebrow}</span>
+          <h2 class="display-5 mb-3">{enquirySection.title}</h2>
+          <p class="text-muted-ink mb-4">{enquirySection.subtitle}</p>
+
+          <div class="card card-wellness p-4">
+            <h3 class="h4 mb-3">Direct Wellness Channels</h3>
+            <ul class="list-unstyled small d-flex flex-column gap-3 mb-4">
+              {contactData.channels.map((ch) => (
+                <li class="pb-2 border-bottom border-stone">
+                  <div class="text-botanical fw-semibold">{ch.label}</div>
+                  <a href={ch.href} class="fs-6 fw-bold text-primary text-decoration-none">
+                    {ch.value}
+                  </a>
+                  <div class="fs-8 text-muted-ink">{ch.note}</div>
+                </li>
+              ))}
+              <li>
+                <div class="text-botanical fw-semibold">Sanctuary Location</div>
+                <div class="fs-8 text-muted-ink mb-1">{siteData.contact.address}</div>
+                <a
+                  href={siteData.contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="small fw-semibold text-primary text-decoration-none"
+                >
+                  Open in Google Maps &rarr;
+                </a>
+              </li>
+            </ul>
+            <a
+              href={siteData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold w-100"
+            >
+              Chat on WhatsApp ({siteData.contact.primaryPhoneDisplay})
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <EnquiryForm formId="homeEnquiryForm" />
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
